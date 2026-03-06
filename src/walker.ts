@@ -15,14 +15,15 @@ export interface WalkerOptions {
   showHidden?: boolean;
 }
 
-const DEFAULT_IGNORE = ['node_modules', '.git'];
+const DEFAULT_IGNORE = ['node_modules', '.git', 'dist'];
 
 export async function walk(
   dirPath: string,
   options: WalkerOptions = {},
-  currentDepth: number = 0
+  currentDepth = 0
 ): Promise<FileNode> {
-  const { depth, ignore = DEFAULT_IGNORE, showHidden = false } = options;
+  const { depth, showHidden = false } = options;
+  const ignore = options.ignore ?? (showHidden ? [] : DEFAULT_IGNORE);
   const name = basename(dirPath);
   const stats = await stat(dirPath);
 

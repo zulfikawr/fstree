@@ -18,9 +18,9 @@ export function formatSize(bytes: number): string {
 export function renderTree(
   node: FileNode,
   options: RendererOptions = {},
-  prefix: string = '',
-  isLast: boolean = true,
-  isRoot: boolean = true
+  prefix = '',
+  isLast = true,
+  isRoot = true
 ): string {
   const currentPrefix = isRoot ? '' : isLast ? '└── ' : '├── ';
   const name = node.type === 'dir' ? `${node.name}/` : node.name;
