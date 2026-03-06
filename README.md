@@ -1,69 +1,121 @@
-# fstree
+# 🌲 fstree
 
-A zero-dependency Bun/Node CLI tool that renders a visual file/folder tree in the terminal and exports it as a file.
+**A zero-dependency, high-performance CLI tool to visualize your file system.**
 
-## Features
+Render beautiful, customizable directory trees in your terminal and export them to Markdown, JSON, or Plain Text. Built for speed with **Bun**, compatible with **Node.js**.
 
-- **Zero dependencies** (uses stdlib only).
-- **Cross-platform** support (Windows, macOS, Linux).
-- **Fast** performance with Bun.
-- **Multiple output formats**: Terminal (ASCII/Unicode), Markdown, JSON, and Plain Text.
-- **Configurable**: Limit depth, ignore specific files/folders, show hidden files, and file sizes.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![npm version](https://badge.fury.io/js/@zulfikawr%2Ffstree.svg)](https://www.npmjs.com/package/@zulfikawr/fstree)
+[![JSR version](https://jsr.io/badges/@zulfikawr/fstree)](https://jsr.io/@zulfikawr/fstree)
 
-## CLI Usage
+---
+
+## ✨ Features
+
+- 🚀 **Zero Dependencies**: Uses only the standard library.
+- ⚡ **Bun-Native Speed**: Blazing fast directory traversal.
+- 📦 **Multi-Platform**: Works on Windows, macOS, and Linux.
+- 🎨 **Beautiful Output**: Clean Unicode-based tree structure.
+- 💾 **Export Ready**: Save to `.md`, `.json`, or `.txt` natively.
+- ⚙️ **Smart Defaults**: Automatically ignores `node_modules`, `.git`, and `dist`.
+- 📏 **Size Aware**: Optional file size visualization.
+
+---
+
+## 🚀 Quick Start
+
+Run it instantly without installing:
 
 ```sh
-# Basic — print tree of current directory
-bun run src/index.ts
+# Using bun
+bunx @zulfikawr/fstree
+
+# Using npx
+npx @zulfikawr/fstree
+```
+
+### Installation
+
+```sh
+# Using bun
+bun install -g @zulfikawr/fstree
+
+# Using npm
+npm install -g @zulfikawr/fstree
+```
+
+---
+
+## 🛠️ Usage
+
+```sh
+# Print tree of current directory
+fstree
 
 # Target a specific path
-bun run src/index.ts ./src
+fstree ./src
 
 # Limit depth
-bun run src/index.ts --depth 3
-
-# Exclude node_modules, .git, etc.
-bun run src/index.ts --ignore node_modules,.git,dist
+fstree --depth 2
 
 # Show file sizes
-bun run src/index.ts --size
+fstree --size
 
-# Export to file
-bun run src/index.ts --out tree.txt
-bun run src/index.ts --out tree.md     # markdown code block
-bun run src/index.ts --out tree.json   # JSON structure
+# Include hidden files
+fstree --hidden
 
-# Show hidden files
-bun run src/index.ts --hidden
+# Custom ignore patterns
+fstree --ignore "temp,cache,build"
 ```
 
-## Output Example
+### 📤 Exporting
 
-```
-fstree/
-├── package.json
-├── src/
-│   ├── cli.ts
-│   ├── exporter.ts
-│   ├── index.ts
-│   ├── renderer.ts
-│   └── walker.ts
-├── tests/
-│   ├── renderer.test.ts
-│   └── walker.test.ts
-└── tsconfig.json
+Perfect for READMEs or automated documentation:
+
+```sh
+# Export as a Markdown code block
+fstree --out structure.md
+
+# Export as a JSON AST
+fstree --out structure.json
+
+# Export as plain text
+fstree --out structure.txt
 ```
 
-## Programmatic API
+---
+
+## 📊 CLI Options
+
+| Option | Description | Example |
+| :--- | :--- | :--- |
+| `path` | Target directory (positional) | `fstree ./src` |
+| `--depth` | Max recursion depth | `--depth 3` |
+| `--ignore` | Comma-separated list to skip | `--ignore "dist,out"` |
+| `--size` | Show human-readable file sizes | `--size` |
+| `--hidden` | Include hidden files/folders | `--hidden` |
+| `--out` | Save output to a file | `--out tree.md` |
+
+---
+
+## 💻 Programmatic API
+
+You can also use `fstree` as a library in your TypeScript/JavaScript projects:
 
 ```ts
-import { walk } from './src/walker.ts';
-import { renderTree } from './src/renderer.ts';
+import { walk } from '@zulfikawr/fstree/walker';
+import { renderTree } from '@zulfikawr/fstree/renderer';
 
-const tree = await walk('./src', { depth: 3, ignore: ['node_modules'] });
-console.log(renderTree(tree));
+const tree = await walk('./src', { 
+  depth: 2, 
+  ignore: ['node_modules', '.git'] 
+});
+
+console.log(renderTree(tree, { showSize: true }));
 ```
 
-## License
+---
 
-MIT
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
