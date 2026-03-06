@@ -1,0 +1,47 @@
+{
+  "name": "@zulfikawr/fstree",
+  "version": "1.0.0",
+  "description": "A zero-dependency Bun/Node CLI tool that renders a visual file/folder tree in the terminal and exports it as a file.",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "fstree": "./dist/index.js"
+  },
+  "type": "module",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "bun build ./src/index.ts --target node --outfile ./dist/index.js && tsc -p tsconfig.build.json",
+    "test": "bun test",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "cli",
+    "tree",
+    "filesystem",
+    "visualizer",
+    "bun",
+    "node"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zulfikawr/fstree.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zulfikawr/fstree/issues"
+  },
+  "homepage": "https://github.com/zulfikawr/fstree#readme",
+  "author": "Zulfikar (https://github.com/zulfikawr)",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
